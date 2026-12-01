@@ -1,0 +1,15 @@
+# Visual Studio and build output
+.vs/
+bin/
+obj/
+*.user
+
+# Created by the Visual Studio Azure extension: not part of the project
+.github/copilot-instructions.md
+
+# AppBundle zips: rebuilt from bin (AppBundle\Output)
+AppBundle/Output/
+
+# Saved IFC setups: they carry client and project data (COBie, address, georeference).
+# They go into the AppBundle zip, never into the repository.
+CodeLab.Cloud/IfcSetups/

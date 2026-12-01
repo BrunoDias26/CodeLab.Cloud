@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="DBApplication">
+    <Name>CodeLab.Cloud</Name>
+    <Assembly>.\CodeLab.Cloud.dll</Assembly>
+    <AddInId>661F17D5-683B-4124-AC4D-90CDD36794DD</AddInId>
+    <FullClassName>CodeLab.Cloud.Application</FullClassName>
+    <Description>CodeLab.Cloud: Design Automation commands</Description>
+    <VendorId>CodeLab</VendorId>
+    <VendorDescription>CodeLab</VendorDescription>
+  </AddIn>
+</RevitAddIns>

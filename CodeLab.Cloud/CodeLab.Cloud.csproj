@@ -1,0 +1,29 @@
+﻿<Project Sdk="Nice3point.Revit.Sdk/6.2.2">
+
+	<!-- One configuration per Revit year: the SDK picks the .NET by itself
+	     (R24: .NET Framework 4.8 · R25/R26: .NET 8).
+	     R27 (.NET 10) is left out on purpose: Visual Studio 2022 cannot build .NET 10 (needs VS 2026).
+	     To add it back: Debug.R27 and Release.R27 here and in the .sln. -->
+	<PropertyGroup>
+		<Configurations>Debug.R24;Debug.R25;Debug.R26</Configurations>
+		<Configurations>$(Configurations);Release.R24;Release.R25;Release.R26</Configurations>
+		<RootNamespace>CodeLab.Cloud</RootNamespace>
+		<EnableDynamicLoading>true</EnableDynamicLoading>
+	</PropertyGroup>
+
+	<!-- Product identity: change the version only here -->
+	<PropertyGroup>
+		<AssemblyName>CodeLab.Cloud</AssemblyName>
+		<Product>CodeLab.Cloud</Product>
+		<Company>CodeLab</Company>
+		<Version>0.1.0</Version>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Revit API only: no RevitAPIUI, because the cloud has no interface -->
+		<PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="$(RevitVersion).*" />
+		<!-- DesignAutomationBridge.dll (DesignAutomationReadyEvent). The engine already has it: it does NOT go into the zip -->
+		<PackageReference Include="Autodesk.Forge.DesignAutomation.Revit" Version="$(RevitVersion).*" />
+	</ItemGroup>
+
+</Project>
