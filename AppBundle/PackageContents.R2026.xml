@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- AppBundle manifest for Revit 2026: SeriesMin/SeriesMax must match the Activity engine (Autodesk.Revit+2026).
+     Design Automation only reads RuntimeRequirements and ComponentEntry. -->
+<ApplicationPackage>
+  <Components Description="CodeLab.Cloud">
+    <RuntimeRequirements OS="Win64"
+                         Platform="Revit"
+                         SeriesMin="R2026"
+                         SeriesMax="R2026" />
+    <ComponentEntry AppName="CodeLab.Cloud"
+                    Version="0.1.0"
+                    ModuleName="./Contents/CodeLab.Cloud.addin"
+                    AppDescription="CodeLab.Cloud: Design Automation commands"
+                    LoadOnCommandInvocation="False"
+                    LoadOnRevitStartup="True" />
+  </Components>
+</ApplicationPackage>
