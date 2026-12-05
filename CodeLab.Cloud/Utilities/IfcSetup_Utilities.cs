@@ -168,12 +168,19 @@ namespace CodeLab.Cloud.Utilities
             AddOption(options, "VisibleElementsOfCurrentView", setup.VisibleElementsOfCurrentView);
             AddOption(options, "ExportRoomsInView", setup.ExportRoomsInView);
 
+            // Property sets: Revit 2024/2025 read them as named options.
+            // Revit 2026+ reads them from the in-session IFCParameterTemplate and IGNORES these named options
+            // (the 2026 cloud IFC came out with 0 property sets). #if is decided at compile time (Release.R26 → 2026).
+#if REVIT2026_OR_GREATER
+            SetParameterTemplate(doc, setup);
+#else
             AddOption(options, "ExportInternalRevitPropertySets", setup.ExportInternalRevitPropertySets);
             AddOption(options, "ExportIFCCommonPropertySets", setup.ExportIFCCommonPropertySets);
             AddOption(options, "ExportBaseQuantities", setup.ExportBaseQuantities);
-            AddOption(options, "ExportCeilingGrids", setup.ExportCeilingGrids);
             AddOption(options, "ExportMaterialPsets", setup.ExportMaterialPsets);
             AddOption(options, "ExportSchedulesAsPsets", setup.ExportSchedulesAsPsets);
+#endif
+            AddOption(options, "ExportCeilingGrids", setup.ExportCeilingGrids);
             AddOption(options, "ExportSpecificSchedules", setup.ExportSpecificSchedules);
             AddOption(options, "ExportUserDefinedPsets", setup.ExportUserDefinedPsets);
             AddOption(options, "ExportUserDefinedPsetsFileName", setup.ExportUserDefinedPsetsFileName);
@@ -257,6 +264,48 @@ namespace CodeLab.Cloud.Utilities
                 Log.Info("Phase: " + phase.Name);
             }
         }
+
+#if REVIT2026_OR_GREATER
+        // Revit 2026+: the property set switches live in the in-session IFCParameterTemplate of the document
+        // (same as Autodesk revit-ifc, IFCExportConfiguration.UpdateParameterTemplate).
+        // Null = not in the setup: the template keeps its default. The log shows the value the exporter will use.
+        private static void SetParameterTemplate(Document doc, IfcSetup setup)
+        {
+            var template = IFCParameterTemplate.GetOrCreateInSessionTemplate(doc);
+
+            if (setup.ExportInternalRevitPropertySets.HasValue == true)
+            {
+                template.ExportRevitElementParameters = setup.ExportInternalRevitPropertySets.Value;
+            }
+
+            if (setup.ExportIFCCommonPropertySets.HasValue == true)
+            {
+                template.ExportIFCCommonPropertySets = setup.ExportIFCCommonPropertySets.Value;
+            }
+
+            if (setup.ExportBaseQuantities.HasValue == true)
+            {
+                template.ExportIFCBaseQuantities = setup.ExportBaseQuantities.Value;
+            }
+
+            if (setup.ExportMaterialPsets.HasValue == true)
+            {
+                template.ExportRevitMaterialParameters = setup.ExportMaterialPsets.Value;
+            }
+
+            if (setup.ExportSchedulesAsPsets.HasValue == true)
+            {
+                template.ExportRevitSchedules = setup.ExportSchedulesAsPsets.Value;
+            }
+
+            Log.Info("Property sets (Revit 2026+, IFCParameterTemplate):");
+            Log.Info("ExportInternalRevitPropertySets = " + ToText(template.ExportRevitElementParameters) + " (ExportRevitElementParameters)");
+            Log.Info("ExportIFCCommonPropertySets = " + ToText(template.ExportIFCCommonPropertySets));
+            Log.Info("ExportBaseQuantities = " + ToText(template.ExportIFCBaseQuantities) + " (ExportIFCBaseQuantities)");
+            Log.Info("ExportMaterialPsets = " + ToText(template.ExportRevitMaterialParameters) + " (ExportRevitMaterialParameters)");
+            Log.Info("ExportSchedulesAsPsets = " + ToText(template.ExportRevitSchedules) + " (ExportRevitSchedules)");
+        }
+#endif
 
         // Sends one named option and writes it in the log. Null = not in the setup: nothing is sent.
         private static void AddOption(IFCExportOptions options, string name, string value)
