@@ -111,7 +111,7 @@ namespace CodeLab.Cloud.Utilities
                 }
             }
 
-            // 3. File type: the Activity output is result.ifc
+            // 3. File type: the command writes a plain .ifc (model.ifc)
             if (setup.IFCFileType.HasValue == true && setup.IFCFileType.Value != 0)
             {
                 Log.Warning("IFCFileType " + setup.IFCFileType.Value + " ignored: CodeLab.Cloud always exports .ifc");

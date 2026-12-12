@@ -72,8 +72,8 @@ namespace CodeLab.Cloud.Utilities
         /// This method does not open it: the command does (Start → ExportIfc → RollBack), like every model change.
         /// </summary>
         /// <param name="doc">The document to export.</param>
-        /// <param name="folder">Output folder (in Design Automation: the job folder, Globals.WorkingDirectory).</param>
-        /// <param name="fileName">Output file name, e.g. "result.ifc".</param>
+        /// <param name="folder">Output folder (in Design Automation: the results folder, Globals.ResultsDirectory).</param>
+        /// <param name="fileName">Output file name, e.g. "model.ifc".</param>
         /// <param name="options">From CreateOptions (no setup) or IfcSetup_Utilities.CreateOptions (with setup).</param>
         /// <returns>The full path of the IFC file.</returns>
         public static string ExportIfc(Document doc, string folder, string fileName, IFCExportOptions options)
@@ -82,7 +82,7 @@ namespace CodeLab.Cloud.Utilities
             var nameWithoutExtension = Path.GetFileNameWithoutExtension(fileName);
             var expectedPath = Path.Combine(folder, nameWithoutExtension + ".ifc");
 
-            var exported = doc.Export(folder, nameWithoutExtension, options);
+            bool exported = doc.Export(folder, nameWithoutExtension, options);
 
             if (exported == false)
             {

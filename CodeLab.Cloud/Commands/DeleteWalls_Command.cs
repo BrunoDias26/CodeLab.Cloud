@@ -4,17 +4,17 @@ using CodeLab.Cloud.Utilities;
 namespace CodeLab.Cloud.Commands
 {
     /// <summary>
-    /// Deletes all walls of the input model and saves it as result.rvt.
+    /// Deletes all walls of the input model and saves it as results\model.rvt (goes to the result zip).
     /// Cloud port of the APS tutorial sample (DeleteWalls): the first command of CodeLab.Cloud.
-    /// Activity: input "rvtFile" (localName input.rvt) → output "result" (localName result.rvt).
+    /// Commands listed after it work on the model WITHOUT walls.
     /// </summary>
     public static class DeleteWalls_Command
     {
         /// <summary>Name used by the router and shown in the log.</summary>
         public const string COMMAND_NAME = "DeleteWalls";
 
-        /// <summary>Output file: must match the "localName" of the Activity output.</summary>
-        public const string RESULT_FILE_NAME = "result.rvt";
+        /// <summary>Output file inside the results folder.</summary>
+        public const string RESULT_FILE_NAME = "model.rvt";
 
         /// <summary>
         /// Runs the command on the input model.
@@ -55,8 +55,8 @@ namespace CodeLab.Cloud.Commands
                 }
             }
 
-            // 3. Save the output where Design Automation will pick it up
-            Document_Utilities.SaveAsInWorkingDirectory(doc, RESULT_FILE_NAME);
+            // 3. Save the output in the results folder (Design Automation zips and uploads it)
+            Document_Utilities.SaveAsInResultsDirectory(doc, RESULT_FILE_NAME);
             Log.Info(RESULT_FILE_NAME + " saved");
 
             // 4. Inform

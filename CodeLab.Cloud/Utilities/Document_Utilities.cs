@@ -8,16 +8,16 @@ namespace CodeLab.Cloud.Utilities
     public static class Document_Utilities
     {
         /// <summary>
-        /// Saves the document in the job folder with the given name (e.g. "result.rvt").
-        /// The file name must match the output "localName" of the Activity, or Design Automation
-        /// will not find the file to upload.
+        /// Saves the document in the results folder (Globals.ResultsDirectory) with the given name,
+        /// e.g. "model.rvt": it goes to the result zip with the other outputs.
+        /// From here on the opened document IS this file (Revit "Save As" rule).
         /// </summary>
         /// <param name="doc">The document to save.</param>
-        /// <param name="fileName">File name only, e.g. "result.rvt".</param>
+        /// <param name="fileName">File name only, e.g. "model.rvt".</param>
         /// <returns>The full path of the saved file.</returns>
-        public static string SaveAsInWorkingDirectory(Document doc, string fileName)
+        public static string SaveAsInResultsDirectory(Document doc, string fileName)
         {
-            var fullPath = Path.Combine(Globals.WorkingDirectory, fileName);
+            var fullPath = Path.Combine(Globals.ResultsDirectory, fileName);
             var modelPath = ModelPathUtils.ConvertUserVisiblePathToModelPath(fullPath);
 
             var options = new SaveAsOptions();

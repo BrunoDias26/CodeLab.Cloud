@@ -35,11 +35,17 @@ namespace CodeLab.Cloud.Utilities
             }
 
             // The JSON reader skips the "= ..." initializers: blocks and fields missing in the JSON come as null
+            if (jobParams.Commands is null) { jobParams.Commands = new List<string>(); }
             if (jobParams.Command is null) { jobParams.Command = ""; }
             if (jobParams.Ifc is null) { jobParams.Ifc = new IfcExportSettings(); }
             if (jobParams.Ifc.Version is null) { jobParams.Ifc.Version = ""; }
             if (jobParams.Ifc.ViewName is null) { jobParams.Ifc.ViewName = ""; }
             if (jobParams.Ifc.Setup is null) { jobParams.Ifc.Setup = ""; }
+            if (jobParams.Pdf is null) { jobParams.Pdf = new PdfExportSettings(); }
+            if (jobParams.Pdf.SheetSet is null) { jobParams.Pdf.SheetSet = ""; }
+            if (jobParams.Pdf.Setup is null) { jobParams.Pdf.Setup = ""; }
+            if (jobParams.Schedules is null) { jobParams.Schedules = new ScheduleExportSettings(); }
+            if (jobParams.Schedules.Prefix is null) { jobParams.Schedules.Prefix = ""; }
 
             return jobParams;
         }

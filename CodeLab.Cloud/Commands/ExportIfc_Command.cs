@@ -5,19 +5,18 @@ using CodeLab.Cloud.Utilities;
 namespace CodeLab.Cloud.Commands
 {
     /// <summary>
-    /// Exports the input model to IFC (result.ifc). The model itself is not changed.
+    /// Exports the input model to IFC (results\model.ifc, goes to the result zip). The model itself is not changed.
     /// Options come from the "ifc" block of params.json:
     /// - with "setup": a saved IFC setup shipped in the AppBundle defines everything ("version" is ignored);
     /// - without "setup": IFC version + optional 3D view, everything else is the exporter default.
-    /// Activity: inputs "rvtFile" (input.rvt) and "params" (params.json) → output "result" (localName result.ifc).
     /// </summary>
     public static class ExportIfc_Command
     {
-        /// <summary>Name used by the router (the "command" of params.json) and shown in the log.</summary>
+        /// <summary>Name used by the router (the "commands" of params.json) and shown in the log.</summary>
         public const string COMMAND_NAME = "ExportIfc";
 
-        /// <summary>Output file: must match the "localName" of the Activity output.</summary>
-        public const string RESULT_FILE_NAME = "result.ifc";
+        /// <summary>Output file inside the results folder.</summary>
+        public const string RESULT_FILE_NAME = "model.ifc";
 
         /// <summary>
         /// Runs the command on the input model.
@@ -125,7 +124,7 @@ namespace CodeLab.Cloud.Commands
             using (var t = new Transaction(doc, "CodeLab.Cloud: Export IFC"))
             {
                 t.Start();
-                path = IfcExport_Utilities.ExportIfc(doc, Globals.WorkingDirectory, RESULT_FILE_NAME, options);
+                path = IfcExport_Utilities.ExportIfc(doc, Globals.ResultsDirectory, RESULT_FILE_NAME, options);
                 t.RollBack();
             }
 

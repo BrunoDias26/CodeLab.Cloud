@@ -27,12 +27,27 @@ namespace CodeLab.Cloud.General
         public static Assembly Assembly { get; set; } = Assembly.GetExecutingAssembly();
 
         /// <summary>
-        /// Folder of the current job. Design Automation downloads the inputs here (input.rvt)
-        /// and uploads the outputs from here (result.rvt), so relative paths point to it.
+        /// Folder of the current job. Design Automation downloads the inputs here (input.rvt, params.json),
+        /// so relative paths point to it. The outputs go to ResultsDirectory, inside it.
         /// </summary>
         public static string WorkingDirectory
         {
             get { return Directory.GetCurrentDirectory(); }
+        }
+
+        /// <summary>
+        /// Name of the output folder: must match the "localName" of the Activity output (with "zip": true,
+        /// Design Automation zips this folder and uploads ONE file, whatever the commands wrote in it).
+        /// </summary>
+        public const string RESULTS_FOLDER_NAME = "results";
+
+        /// <summary>
+        /// Output folder of the job (job folder + "results"). Every command writes its files here,
+        /// and the log writes log.txt here, so the zip is never empty. Created by the router.
+        /// </summary>
+        public static string ResultsDirectory
+        {
+            get { return Path.Combine(WorkingDirectory, RESULTS_FOLDER_NAME); }
         }
 
         #endregion
